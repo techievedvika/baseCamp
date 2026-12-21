@@ -1,0 +1,15 @@
+class AppVersion {
+  final String version;
+
+  AppVersion({required this.version});
+
+  // Convert JSON to Dart object
+  factory AppVersion.fromJson(Map<String, dynamic> json) {
+    return AppVersion(version: json['attendance_version'] as String);
+  }
+
+  // Convert Dart object to JSON
+  Map<String, dynamic> toJson() {
+    return {'attendance_version': version};
+  }
+}
