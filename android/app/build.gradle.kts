@@ -23,7 +23,7 @@ android {
     defaultConfig {
         applicationId = "org.foundation17000ft.attendance"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
