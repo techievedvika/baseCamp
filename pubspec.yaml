@@ -37,6 +37,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
+  flutter_native_splash: ^2.4.4
 
   # ✅ Added here (ONLY change)
   flutter_launcher_icons: ^0.13.1
@@ -52,3 +53,13 @@ flutter_launcher_icons:
   android: true
   ios: true
   image_path: "assets/logo.png"
+  remove_alpha_ios: true
+
+flutter_native_splash:
+  color: "#ffffff"  # Set to your desired background color (hex)
+  image: assets/logo.png
+
+    # Optional: Configure Android 12+ splash screen
+  android_12:
+    image: assets/logo.png
+    color: "#ffffff"

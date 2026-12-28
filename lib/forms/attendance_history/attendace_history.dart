@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
@@ -181,8 +180,8 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen>
               textButtonTheme: TextButtonThemeData(
                 style: TextButton.styleFrom(foregroundColor: AppColors.primary),
               ),
-              dialogBackgroundColor: Colors.white,
-              dialogTheme: const DialogTheme(
+              dialogTheme: const DialogThemeData(
+                backgroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.all(Radius.circular(20)),
                 ),
