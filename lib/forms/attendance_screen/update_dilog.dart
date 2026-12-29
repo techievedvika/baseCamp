@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -74,7 +76,7 @@ class UpdateDialog extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
               child: Text(
-                'A new version of the app is available. Please update from the Play Store to continue using the app.',
+                'A new version of the app is available. Please update from the ${Platform.isIOS ? "App Store" : "Play Store"} to continue using the app.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.grey.shade600,
@@ -97,7 +99,7 @@ class UpdateDialog extends StatelessWidget {
                 width: double.infinity,
                 child: GestureDetector(
                   onTap: () async {
-                    await _launchPlayStore();
+                    await _launchStore();
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 14),
@@ -149,13 +151,23 @@ class UpdateDialog extends StatelessWidget {
     );
   }
 
-  Future<void> _launchPlayStore() async {
-    final Uri url = Uri.parse(
-      'https://play.google.com/store/apps/details?id=org.foundation17000ft.attendance&pcampaignid=web_share',
-    );
+  Future<void> _launchStore() async {
+    final Uri url;
+
+    if (Platform.isIOS) {
+      url = Uri.parse(
+        'https://apps.apple.com/in/app/basecamp-17000ft/id6850517886',
+      );
+    } else if (Platform.isAndroid) {
+      url = Uri.parse(
+        'https://play.google.com/store/apps/details?id=org.foundation17000ft.attendance',
+      );
+    } else {
+      return;
+    }
 
     if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
-      throw 'Could not launch $url';
+      throw Exception('Could not launch $url');
     }
   }
 }

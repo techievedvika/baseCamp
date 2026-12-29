@@ -721,6 +721,13 @@ class _AttendanceScreenState extends State<AttendanceScreen>
     return t.isNegative ? Duration.zero : t;
   }
 
+  // Only for the header: full time including lunch, breaks and outside work
+  Duration _totalTime() {
+    if (_checkInTime == null) return Duration.zero;
+    final t = _endTime.difference(_checkInTime!);
+    return t.isNegative ? Duration.zero : t;
+  }
+
   String _statusLabel() =>
       {
         WorkState.notStarted: 'Not Started',
@@ -1411,7 +1418,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
             iconColor: AppColors.primary,
             title: 'Leave Office?',
             message:
-                'You\'ve worked ${_fmtDur(_workingHours())} today.\nAre you sure you want to check out?',
+                'You\'ve worked ${_fmtDur(_totalTime())} today.\nAre you sure you want to check out?',
             confirmLabel: 'Check Out',
             onConfirm: _checkOut,
           ),
@@ -1970,7 +1977,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                 child: DayCompleteCard(
                   checkInTime: _fmtTime(_checkInTime),
                   checkOutTime: _fmtTime(_checkOutTime),
-                  netWorked: _fmtDur(_workingHours()),
+                  netWorked: _fmtDur(_totalTime()),
                   onNewDay: _showNewDayDialog,
                 ),
               ),
@@ -1999,10 +2006,6 @@ class _AttendanceScreenState extends State<AttendanceScreen>
   // DAILY PROGRESS (names = section names)
   // ─────────────────────────────────────────────────────────────────────────
 
-  /// Har step ka naam bilkul section ke title jaisa hai.
-  /// Jitne section neeche dikhte hain, utne hi steps yahan dikhte hain.
-  ///  • done   = section sach me complete hua
-  ///  • active = section chal raha hai (lunch / outside trip / tour in progress)
   List<
     ({
       String key,
@@ -2482,7 +2485,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                   StatCell(
                     icon: Icons.timer_outlined,
                     label: 'Worked',
-                    value: _fmtDur(_workingHours()),
+                    value: _fmtDur(_totalTime()),
                   ),
                 ],
               ),
